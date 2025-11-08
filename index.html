@@ -1,0 +1,87 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> notitas para moni</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <h1>notitas para moni <3</h1>
+  <p>i know I can’t always be there to talk to you, whether it’s to laugh for a while or to comfort you. i’ve thought about this, not as a solution, but as something that might make you feel a little closer to me, if that’s even possible. i hope you like it.</p>
+
+  <div class="buttons">
+    <button>para cuando estés feliz</button>
+    <button>para cuando estés triste</button>
+    <button>para cuando estés enfadada</button>
+    <button>para cuando tengas dudas</button>
+    <button>para cuando estés cansada</button>
+    <button>para cuando me eches de menos</button>
+    <button>para cuando no puedas dormir</button>
+    <button>para cuando no puedas hablar conmigo</button>
+  </div>
+
+  <!-- 💌 Modal -->
+  <div id="miModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="cerrarCarta()">&times;</span>
+      
+      <p id="mensaje" class="carta-texto"></p>
+    </div>
+  </div>
+
+  <script>
+    function mostrarCarta(tipo) {
+      const modal = document.getElementById("miModal");
+      const mensaje = document.getElementById("mensaje");
+
+      let texto = "";
+
+      switch (tipo) {
+        case "triste":
+          texto = "Incluso en los días más nublados, sigues siendo mi sol ☀️. No estás sola, te abrazo con el alma 💕.";
+          break;
+        case "feliz":
+          texto = "Tu alegría ilumina todo lo que toca ✨. Me encanta verte brillar así, contágias luz y amor.";
+          break;
+        case "sola":
+          texto = "Cierra los ojos y siente mi abrazo 🤍. Estoy contigo en cada pensamiento, en cada suspiro.";
+          break;
+        case "enojada":
+          texto = "Está bien estar enojada 💢. No quiero cambiar eso, solo recordarte que te quiero incluso cuando frunces el ceño.";
+          break;
+        case "insegura":
+          texto = "Eres suficiente, y más que eso 🌱. Tienes una magia que a veces olvidas, pero nunca desaparece.";
+          break;
+        case "miedo":
+          texto = "Respira 🌧️. Todo pasa, incluso lo que ahora asusta. No estás sola: caminamos juntos, paso a paso.";
+          break;
+        case "mal":
+          texto = "No tienes que hacerlo todo bien 🕊️. A veces basta con seguir adelante, y eso ya es un logro. Te amo así, tal como eres.";
+          break;
+        case "estres":
+          texto = "Respira profundo, amor 🌸. No todo tiene que salir perfecto. Date permiso para descansar y ser suave contigo.";
+          break;
+      }
+
+      mensaje.textContent = texto;
+      modal.style.display = "flex";
+    }
+
+    function cerrarCarta() {
+      document.getElementById("miModal").style.display = "none";
+    }
+
+    // Cierra la carta si haces clic fuera del modal
+    window.onclick = function(event) {
+      const modal = document.getElementById("miModal");
+      if (event.target === modal) {
+        modal.style.display = "none";
+      }
+    }
+  </script>
+
+</body>
+</html>
